@@ -1,4 +1,4 @@
-#!name = 山姆去广告（含购物车瀑布流）
+#!name = 山姆去广告
 #!desc = 移除弹窗广告、精简首页、精简购物车页瀑布流、精简我的页、精简搜索页
 #!author = 杏九 (Modified)
 #!tag = 去广告
@@ -10,6 +10,7 @@ AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))
 AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend reject-dict
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 
