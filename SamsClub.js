@@ -54,22 +54,32 @@
   }
 
   if (url.indexOf("batchGetDiscoverModuleData") >= 0) {
-    if (data && Array.isArray(data.pageModuleVOList) && data.pageModuleVOList.length > 0) {
-      data.pageModuleVOList = [];
-      changed = true;
+    // 发现页整页模块不要清空，否则发现页会变空白；
+    // 只处理明确的广告模块，保留会员说/晒图等内容。
+    if (data && Array.isArray(data.pageModuleVOList)) {
+      const next = [];
+      for (let i = 0; i < data.pageModuleVOList.length; i++) {
+        const m = data.pageModuleVOList[i] || {};
+        if (m.moduleSign === "imageAdsModule") continue;
+        next.push(m);
+      }
+      if (next.length !== data.pageModuleVOList.length) {
+        data.pageModuleVOList = next;
+        changed = true;
+      }
     }
   }
 
   if (url.indexOf("sams-user/window/get") >= 0) {
     if (data && typeof data === "object" && Object.keys(data).length > 0) {
-      root.data = {};
+      root.data = null;
       changed = true;
     }
   }
 
   if (url.indexOf("AdgroupData/queryNonmemberAd") >= 0) {
     if (data && typeof data === "object" && Object.keys(data).length > 0) {
-      root.data = {};
+      root.data = null;
       changed = true;
     }
   }
@@ -79,7 +89,7 @@
       url.indexOf("sams-user/membership/one_card_popup") >= 0 ||
       url.indexOf("get_save_money_pop") >= 0) {
     if (data && typeof data === "object" && Object.keys(data).length > 0) {
-      root.data = {};
+      root.data = null;
       changed = true;
     }
   }
@@ -99,6 +109,18 @@
       if (next.length !== data.pageModuleVOList.length) {
         data.pageModuleVOList = next;
         changed = true;
+      }
+      for (let i = 0; i < next.length; i++) {
+        const m = next[i] || {};
+        const cats = m.renderContent && Array.isArray(m.renderContent.categories) ? m.renderContent.categories : null;
+        if (!cats) continue;
+        for (let j = 0; j < cats.length; j++) {
+          const cc = cats[j] && cats[j].categoryContent;
+          if (cc && Array.isArray(cc.originalItemList) && cc.originalItemList.length > 0) {
+            cc.originalItemList = [];
+            changed = true;
+          }
+        }
       }
     }
   }
