@@ -32,6 +32,13 @@
     }
   }
 
+  if (url.indexOf("hotwordsStore/queryList") >= 0) {
+    if (Array.isArray(data) && data.length > 0) {
+      root.data = [];
+      changed = true;
+    }
+  }
+
   if (url.indexOf("searchRankGroup/getOneGroup") >= 0) {
     if (data && Array.isArray(data.moduleList) && data.moduleList.length > 0) {
       data.moduleList = [];
