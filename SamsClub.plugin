@@ -10,7 +10,6 @@ AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))
 AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
-^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend reject-dict
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
 ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary Available-Dictionary x-zstd X-Zstd
 
