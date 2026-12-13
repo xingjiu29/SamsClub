@@ -54,6 +54,8 @@
   }
 
   if (url.indexOf("batchGetDiscoverModuleData") >= 0) {
+    // 发现页整页模块不要清空，否则发现页会变空白；
+    // 只处理明确的广告模块，保留会员说/晒图等内容。
     if (data && Array.isArray(data.pageModuleVOList)) {
       const next = [];
       for (let i = 0; i < data.pageModuleVOList.length; i++) {
@@ -120,26 +122,6 @@
           }
         }
       }
-    }
-  }
-
-  if (url.indexOf("goods-sr-portal/cartRecommend") >= 0) {
-    if (Array.isArray(data)) {
-      root.data = [];
-      changed = true;
-    } else if (data && typeof data === "object") {
-      const listKeys = ["dataList", "goodsList", "spuInfoList", "list", "items", "records"];
-      let hit = false;
-      for (let i = 0; i < listKeys.length; i++) {
-        if (Array.isArray(data[listKeys[i]])) {
-          data[listKeys[i]] = [];
-          hit = true;
-        }
-      }
-      if (!hit) {
-        root.data = null;
-      }
-      changed = true;
     }
   }
 
